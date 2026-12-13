@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -231,8 +232,15 @@
         }
 
         @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
         }
 
         /* نص السؤال باللغة الإنجليزية */
@@ -335,8 +343,15 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .feedback-box.correct {
@@ -378,6 +393,19 @@
             font-size: 0.95rem;
             color: #6ee7b7;
             border-left: 3px solid var(--success);
+        }
+
+        .salawat-prompt {
+            direction: rtl;
+            text-align: center;
+            background-color: rgba(16, 185, 129, 0.18);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            color: #6ee7b7;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-size: 1.05rem;
+            font-weight: 800;
         }
 
         .explanation-text {
@@ -466,6 +494,9 @@
             border-radius: 14px;
             padding: 16px;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .summary-stat-value {
@@ -477,6 +508,25 @@
         .summary-stat-label {
             font-size: 0.85rem;
             color: var(--text-secondary);
+        }
+
+        .hasanat-card {
+            border-color: rgba(16, 185, 129, 0.45);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(15, 23, 42, 0.9) 100%);
+        }
+
+        .hasanat-calc {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #6ee7b7;
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        .hasanat-verse {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--warning);
         }
 
         .missed-list-section {
@@ -535,1042 +585,1039 @@
             background-color: rgba(245, 158, 11, 0.25);
         }
 
-        footer {
-            margin-top: 24px;
-            text-align: center;
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
-
         @media (max-width: 600px) {
             .question-text {
                 font-size: 1.05rem;
             }
+
             .option-btn {
                 padding: 12px;
                 font-size: 0.95rem;
             }
+
             .quiz-card {
                 padding: 18px;
             }
         }
     </style>
 </head>
+
 <body>
 
-<div class="container">
-    <header>
-        <h1>⚡ بنك أسئلة الإلكترونيات والدوائر الكهربية</h1>
-        <p>تدريب ذكي: ترتيب عشوائي للأسئلة، خلط مستمر للاختيارات، وإعادة الأسئلة الخاطئة حتى إتقانها</p>
-    </header>
+    <div class="container">
+        <header>
+            <h1>⚡ بنك أسئلة الإلكترونيات والدوائر الكهربية</h1>
+            <p>تدريب ذكي: ترتيب عشوائي للأسئلة، خلط مستمر للاختيارات، وإعادة الأسئلة الخاطئة حتى إتقانها</p>
+        </header>
 
-    <!-- شريط التحكم واختيار الموضوع -->
-    <div class="controls-bar">
-        <div class="topic-select-group">
-            <label for="topicFilter">القسم:</label>
-            <select id="topicFilter">
-                <option value="ALL">جميع الأسئلة (43 سؤال)</option>
-                <option value="Diodes">Diodes (19 سؤال)</option>
-                <option value="Transistors">BJT / FET / MOSFET (10 أسئلة)</option>
-                <option value="Theorems">Thevenin, Norton, Source & Power (14 سؤال)</option>
-            </select>
+        <!-- شريط التحكم واختيار الموضوع -->
+        <div class="controls-bar">
+            <div class="topic-select-group">
+                <label for="topicFilter">القسم:</label>
+                <select id="topicFilter">
+                    <option value="ALL">جميع الأسئلة (43 سؤال)</option>
+                    <option value="Diodes">Diodes (19 سؤال)</option>
+                    <option value="Transistors">BJT / FET / MOSFET (10 أسئلة)</option>
+                    <option value="Theorems">Thevenin, Norton, Source & Power (14 سؤال)</option>
+                </select>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button class="btn-small" id="restartBtn" title="بدء جولة جديدة بترتيب عشوائي جديد">🔄 جولة
+                    جديدة</button>
+                <button class="btn-small" id="downloadHtmlBtn" title="حفظ الصفحة كملف HTML">💾 حفظ الموقع
+                    (HTML)</button>
+            </div>
         </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button class="btn-small" id="restartBtn" title="بدء جولة جديدة بترتيب عشوائي جديد">🔄 جولة جديدة</button>
-            <button class="btn-small" id="downloadHtmlBtn" title="حفظ الصفحة كملف HTML لرفعه مجاناً على GitHub Pages">💾 حفظ الموقع (HTML)</button>
+
+        <!-- لوحة الإحصائيات المباشرة -->
+        <div class="stats-panel" id="statsPanel">
+            <div class="stats-badges">
+                <div class="badge info">
+                    <span>📌 المتبقي في الجولة:</span>
+                    <strong id="remainingCount">43</strong>
+                </div>
+                <div class="badge success">
+                    <span>✅ صح من أول مرة:</span>
+                    <strong id="firstTryCorrectCount">0</strong>
+                </div>
+                <div class="badge danger">
+                    <span>❌ مرات الخطأ:</span>
+                    <strong id="wrongAttemptsCount">0</strong>
+                </div>
+                <div class="badge">
+                    <span>🏆 أتقنت:</span>
+                    <strong id="masteredCount">0 / 43</strong>
+                </div>
+            </div>
+            <div class="progress-wrapper">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
         </div>
+
+        <!-- بطاقة عرض السؤال -->
+        <main class="quiz-card" id="quizCard">
+            <div class="card-header">
+                <span class="category-tag" id="questionCategory">Diodes</span>
+                <span class="retry-tag" id="retryBadge" style="display: none;">🔁 سؤال مُعاد من نفس الجولة (تم تغيير
+                    ترتيب الإجابات)</span>
+            </div>
+
+            <div class="question-text" id="questionText">
+                Loading question...
+            </div>
+
+            <div class="options-list" id="optionsContainer">
+                <!-- يتم توليد الأزرار ديناميكياً مع خلط الإجابات -->
+            </div>
+
+            <!-- صندوق النتيجة والتصحيح -->
+            <div class="feedback-box" id="feedbackBox">
+                <div class="feedback-title" id="feedbackTitle"></div>
+                <div class="correct-answer-reveal" id="correctAnswerReveal" style="display: none;"></div>
+                <div class="salawat-prompt" id="salawatPrompt" style="display: none;">✨ صلِّ على النبي ﷺ ✨</div>
+                <div class="explanation-text" id="explanationText" style="display: none;"></div>
+                <div class="requeue-notice" id="requeueNotice" style="display: none;">
+                    ⚠️ سيتم إعادة هذا السؤال لاحقاً في هذه الجولة بترتيب إجابات مختلف للتأكد من حفظك له!
+                </div>
+            </div>
+
+            <div class="next-btn-wrapper" id="nextBtnWrapper">
+                <button class="btn-primary" id="nextQuestionBtn">السؤال التالي ⬅️</button>
+            </div>
+        </main>
+
+        <!-- شاشة ملخص نهاية الجولة -->
+        <section class="summary-screen" id="summaryScreen">
+            <div class="summary-header">
+                <h2>🎉 أحسنت! أنهيت الجولة بنجاح</h2>
+                <p style="color: var(--text-secondary);">لقد أجبت على جميع أسئلة الجولة إجابة صحيحة في النهاية. إليك
+                    تقرير أدائك:</p>
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-stat-card">
+                    <div class="summary-stat-value" style="color: var(--accent-blue);" id="sumTotal">43</div>
+                    <div class="summary-stat-label">إجمالي أسئلة الجولة</div>
+                </div>
+                <div class="summary-stat-card">
+                    <div class="summary-stat-value" style="color: var(--success);" id="sumFirstCorrect">0</div>
+                    <div class="summary-stat-label">صح من أول مرة</div>
+                </div>
+                <div class="summary-stat-card">
+                    <div class="summary-stat-value" style="color: var(--danger);" id="sumFirstWrong">0</div>
+                    <div class="summary-stat-label">أسئلة أخطأت فيها</div>
+                </div>
+                <div class="summary-stat-card hasanat-card">
+                    <div class="hasanat-calc" id="sumSalawatHasanat">صلّيت على النبي 0 مرة × 10 = 0 حسنة</div>
+                    <div class="hasanat-verse">والله يضاعف لمن يشاء</div>
+                </div>
+                <div class="summary-stat-card">
+                    <div class="summary-stat-value" style="color: var(--warning);" id="sumAccuracy">0%</div>
+                    <div class="summary-stat-label">دقة المحاولة الأولى</div>
+                </div>
+            </div>
+
+            <div class="missed-list-section" id="missedListSection" style="display: none;">
+                <h3>📝 مراجعة سريعة للأسئلة التي أخطأت فيها خلال الجولة:</h3>
+                <div id="missedItemsContainer"></div>
+            </div>
+
+            <div class="summary-actions">
+                <button class="btn-primary" id="newRoundBtn">🔄 بدء جولة جديدة كاملة (خلط جديد للأسئلة
+                    والإجابات)</button>
+                <button class="btn-secondary" id="practiceMissedBtn" style="display: none;">🎯 تدريب على الأسئلة اللي
+                    غلطت فيها بس</button>
+            </div>
+        </section>
     </div>
 
-    <!-- لوحة الإحصائيات المباشرة -->
-    <div class="stats-panel" id="statsPanel">
-        <div class="stats-badges">
-            <div class="badge info">
-                <span>📌 المتبقي في الجولة:</span>
-                <strong id="remainingCount">43</strong>
-            </div>
-            <div class="badge success">
-                <span>✅ صح من أول مرة:</span>
-                <strong id="firstTryCorrectCount">0</strong>
-            </div>
-            <div class="badge danger">
-                <span>❌ مرات الخطأ:</span>
-                <strong id="wrongAttemptsCount">0</strong>
-            </div>
-            <div class="badge">
-                <span>🏆 أتقنت:</span>
-                <strong id="masteredCount">0 / 43</strong>
-            </div>
-        </div>
-        <div class="progress-wrapper">
-            <div class="progress-fill" id="progressBar"></div>
-        </div>
-    </div>
+    <script>
+        // =========================================================================
+        // قاعدة بيانات الأسئلة الـ 43
+        // =========================================================================
+        const ALL_QUESTIONS = [
+            // --- Diodes (19 Questions) ---
+            {
+                id: 1,
+                category: "Diodes",
+                question: "What is the main function of a diode?",
+                options: [
+                    "To amplify electrical signals",
+                    "To allow current to flow mainly in one direction",
+                    "To store electrical energy",
+                    "To increase resistance"
+                ],
+                correct: "To allow current to flow mainly in one direction",
+                explanation: ""
+            },
+            {
+                id: 2,
+                category: "Diodes",
+                question: "A semiconductor diode is formed by joining:",
+                options: [
+                    "Two P-type materials",
+                    "Two N-type materials",
+                    "P-type and N-type materials",
+                    "A conductor and an insulator"
+                ],
+                correct: "P-type and N-type materials",
+                explanation: ""
+            },
+            {
+                id: 3,
+                category: "Diodes",
+                question: "The two terminals of a diode are called:",
+                options: [
+                    "Gate and source",
+                    "Emitter and collector",
+                    "Anode and cathode",
+                    "Base and emitter"
+                ],
+                correct: "Anode and cathode",
+                explanation: ""
+            },
+            {
+                id: 4,
+                category: "Diodes",
+                question: "Which material is commonly used to manufacture semiconductor diodes?",
+                options: [
+                    "Copper",
+                    "Silicon",
+                    "Aluminum",
+                    "Iron"
+                ],
+                correct: "Silicon",
+                explanation: ""
+            },
+            {
+                id: 5,
+                category: "Diodes",
+                question: "The depletion region in a PN junction contains:",
+                options: [
+                    "Only free electrons",
+                    "Only free holes",
+                    "Immobile ionized charges",
+                    "No electric charges of any kind"
+                ],
+                correct: "Immobile ionized charges",
+                explanation: ""
+            },
+            {
+                id: 6,
+                category: "Diodes",
+                question: "A diode allows significant current to flow under normal operating conditions when it is:",
+                options: [
+                    "Reverse-biased only",
+                    "Forward-biased",
+                    "Disconnected from the circuit",
+                    "Always reverse-biased"
+                ],
+                correct: "Forward-biased",
+                explanation: ""
+            },
+            {
+                id: 7,
+                category: "Diodes",
+                question: "A diode is forward-biased when:",
+                options: [
+                    "The anode is connected to the negative terminal",
+                    "The cathode is connected to the positive terminal",
+                    "The anode is connected to positive and the cathode to negative",
+                    "Both terminals are connected to the positive terminal"
+                ],
+                correct: "The anode is connected to positive and the cathode to negative",
+                explanation: ""
+            },
+            {
+                id: 8,
+                category: "Diodes",
+                question: "The typical forward voltage drop of a silicon diode is approximately:",
+                options: [
+                    "0.1 V",
+                    "0.3 V",
+                    "0.7 V",
+                    "5 V"
+                ],
+                correct: "0.7 V",
+                explanation: ""
+            },
+            {
+                id: 9,
+                category: "Diodes",
+                question: "The typical forward voltage drop of a germanium diode is approximately:",
+                options: [
+                    "0.3 V",
+                    "0.7 V",
+                    "1.5 V",
+                    "2 V"
+                ],
+                correct: "0.3 V",
+                explanation: ""
+            },
+            {
+                id: 10,
+                category: "Diodes",
+                question: "When a PN junction diode is reverse-biased, the depletion region generally:",
+                options: [
+                    "Becomes narrower",
+                    "Becomes wider",
+                    "Disappears",
+                    "Remains zero in width"
+                ],
+                correct: "Becomes wider",
+                explanation: ""
+            },
+            {
+                id: 11,
+                category: "Diodes",
+                question: "Under normal reverse-bias conditions, the current through a diode is:",
+                options: [
+                    "Very large",
+                    "Equal to the forward current",
+                    "Very small",
+                    "Always zero under all conditions"
+                ],
+                correct: "Very small",
+                explanation: ""
+            },
+            {
+                id: 12,
+                category: "Diodes",
+                question: "Which circuit uses diodes to convert AC into DC?",
+                options: [
+                    "Amplifier",
+                    "Rectifier",
+                    "Oscillator",
+                    "Transformer"
+                ],
+                correct: "Rectifier",
+                explanation: ""
+            },
+            {
+                id: 13,
+                category: "Diodes",
+                question: "A half-wave rectifier typically uses:",
+                options: [
+                    "One diode",
+                    "Two diodes",
+                    "Four diodes",
+                    "Six diodes"
+                ],
+                correct: "One diode",
+                explanation: ""
+            },
+            {
+                id: 14,
+                category: "Diodes",
+                question: "A bridge rectifier typically uses:",
+                options: [
+                    "One diode",
+                    "Two diodes",
+                    "Four diodes",
+                    "Eight diodes"
+                ],
+                correct: "Four diodes",
+                explanation: ""
+            },
+            {
+                id: 15,
+                category: "Diodes",
+                question: "An ideal diode in forward bias behaves like:",
+                options: [
+                    "An open circuit",
+                    "A short circuit",
+                    "An infinite resistance",
+                    "A 10 V voltage source"
+                ],
+                correct: "A short circuit",
+                explanation: ""
+            },
+            {
+                id: 16,
+                category: "Diodes",
+                question: "An ideal diode in reverse bias behaves like:",
+                options: [
+                    "A short circuit",
+                    "A closed switch",
+                    "An open circuit",
+                    "A zero-ohm resistor"
+                ],
+                correct: "An open circuit",
+                explanation: ""
+            },
+            {
+                id: 17,
+                category: "Diodes",
+                question: "A silicon diode is connected in series with a 1 kΩ resistor and a 5 V DC source. Assuming a forward voltage drop of 0.7 V, the current is approximately:",
+                options: [
+                    "0.7 mA",
+                    "4.3 mA",
+                    "5 mA",
+                    "7 mA"
+                ],
+                correct: "4.3 mA",
+                explanation: "I = (5 V - 0.7 V) / 1 kΩ = 4.3 V / 1000 Ω = 4.3 mA."
+            },
+            {
+                id: 18,
+                category: "Diodes",
+                question: "Which diode is commonly used for voltage regulation?",
+                options: [
+                    "Zener diode",
+                    "Photodiode",
+                    "Ordinary resistor",
+                    "Capacitor"
+                ],
+                correct: "Zener diode",
+                explanation: ""
+            },
+            {
+                id: 19,
+                category: "Diodes",
+                question: "An LED normally emits light when it is:",
+                options: [
+                    "Reverse-biased",
+                    "Forward-biased",
+                    "Disconnected",
+                    "Connected without current"
+                ],
+                correct: "Forward-biased",
+                explanation: ""
+            },
 
-    <!-- بطاقة عرض السؤال -->
-    <main class="quiz-card" id="quizCard">
-        <div class="card-header">
-            <span class="category-tag" id="questionCategory">Diodes</span>
-            <span class="retry-tag" id="retryBadge" style="display: none;">🔁 سؤال مُعاد من نفس الجولة (تم تغيير ترتيب الإجابات)</span>
-        </div>
+            // --- BJT / FET / MOSFET (10 Questions) ---
+            {
+                id: 20,
+                category: "Transistors",
+                question: "What are the three terminals of a BJT?",
+                options: [
+                    "Gate, Source, Drain",
+                    "Emitter, Base, Collector",
+                    "Anode, Cathode, Gate",
+                    "Input, Output, Ground"
+                ],
+                correct: "Emitter, Base, Collector",
+                explanation: "A BJT has three terminals: emitter, base, and collector."
+            },
+            {
+                id: 21,
+                category: "Transistors",
+                question: "What are the two main types of BJT?",
+                options: [
+                    "NPN and PNP",
+                    "NMOS and PMOS",
+                    "JFET and MOSFET",
+                    "PN and NP diodes"
+                ],
+                correct: "NPN and PNP",
+                explanation: "The two main BJT types are NPN and PNP."
+            },
+            {
+                id: 22,
+                category: "Transistors",
+                question: "In the active region, the base-emitter junction is usually:",
+                options: [
+                    "Reverse-biased",
+                    "Forward-biased",
+                    "Unbiased",
+                    "Open-circuited"
+                ],
+                correct: "Forward-biased",
+                explanation: "For normal active operation, the base-emitter junction is forward-biased."
+            },
+            {
+                id: 23,
+                category: "Transistors",
+                question: "Which operating regions are used when a BJT acts as a switch?",
+                options: [
+                    "Active and breakdown",
+                    "Cutoff and saturation",
+                    "Active only",
+                    "Breakdown only"
+                ],
+                correct: "Cutoff and saturation",
+                explanation: "Cutoff is the OFF state; saturation is the ON state."
+            },
+            {
+                id: 24,
+                category: "Transistors",
+                question: "For a silicon BJT, the typical base-emitter voltage is approximately:",
+                options: [
+                    "0.07 V",
+                    "0.7 V",
+                    "2.0 V",
+                    "5.0 V"
+                ],
+                correct: "0.7 V",
+                explanation: "A typical silicon base-emitter voltage is about 0.7 V, depending on current and temperature."
+            },
+            {
+                id: 25,
+                category: "Transistors",
+                question: "What does FET stand for?",
+                options: [
+                    "Field Effect Transistor",
+                    "Forward Emission Transistor",
+                    "Frequency Enhancement Technology",
+                    "Field Energy Transformer"
+                ],
+                correct: "Field Effect Transistor",
+                explanation: "FET stands for Field Effect Transistor."
+            },
+            {
+                id: 26,
+                category: "Transistors",
+                question: "What are the three main terminals of a FET?",
+                options: [
+                    "Emitter, Base, Collector",
+                    "Gate, Drain, Source",
+                    "Anode, Cathode, Gate",
+                    "Base, Drain, Emitter"
+                ],
+                correct: "Gate, Drain, Source",
+                explanation: "The three main FET terminals are gate, drain, and source."
+            },
+            {
+                id: 27,
+                category: "Transistors",
+                question: "Which carriers are the majority carriers in an n-channel FET?",
+                options: [
+                    "Holes",
+                    "Electrons",
+                    "Protons",
+                    "Neutrons"
+                ],
+                correct: "Electrons",
+                explanation: "Electrons are the majority carriers in an n-channel device."
+            },
+            {
+                id: 28,
+                category: "Transistors",
+                question: "A JFET gate-channel junction is normally operated in:",
+                options: [
+                    "Forward bias",
+                    "Reverse bias",
+                    "Breakdown continuously",
+                    "Short circuit"
+                ],
+                correct: "Reverse bias",
+                explanation: "The JFET gate-channel PN junction is normally reverse-biased."
+            },
+            {
+                id: 29,
+                category: "Transistors",
+                question: "What does MOSFET stand for?",
+                options: [
+                    "Metal Oxide Semiconductor Field Effect Transistor",
+                    "Maximum Output Signal Frequency Transistor",
+                    "Metal Output Source Field Electronic Transistor",
+                    "Multi-Operating Semiconductor Frequency Transistor"
+                ],
+                correct: "Metal Oxide Semiconductor Field Effect Transistor",
+                explanation: "MOSFET stands for Metal Oxide Semiconductor Field Effect Transistor."
+            },
 
-        <div class="question-text" id="questionText">
-            Loading question...
-        </div>
+            // --- Circuit Theorems: Thevenin, Norton, Source Transformation, Max Power Transfer (14 Questions) ---
+            {
+                id: 30,
+                category: "Theorems",
+                question: "Norton's equivalent circuit consists of:",
+                options: [
+                    "A voltage source in series with a resistor",
+                    "A current source in parallel with a resistor",
+                    "A current source in series with a resistor",
+                    "A voltage source in parallel with a resistor"
+                ],
+                correct: "A current source in parallel with a resistor",
+                explanation: ""
+            },
+            {
+                id: 31,
+                category: "Theorems",
+                question: "To find the Thevenin/Norton resistance, independent voltage sources are:",
+                options: [
+                    "Left open",
+                    "Replaced by their internal resistance only",
+                    "Short-circuited",
+                    "Doubled"
+                ],
+                correct: "Short-circuited",
+                explanation: ""
+            },
+            {
+                id: 32,
+                category: "Theorems",
+                question: "To find the Thevenin/Norton resistance, independent current sources are:",
+                options: [
+                    "Short-circuited",
+                    "Open circuit (removed)",
+                    "Kept as they are",
+                    "Replaced by a voltage source"
+                ],
+                correct: "Open circuit (removed)",
+                explanation: ""
+            },
+            {
+                id: 33,
+                category: "Theorems",
+                question: "A Thevenin equivalent circuit consists of:",
+                options: [
+                    "A current source in parallel with a resistor",
+                    "A voltage source in series with a resistor",
+                    "A voltage source in parallel with a resistor",
+                    "Two current sources"
+                ],
+                correct: "A voltage source in series with a resistor",
+                explanation: ""
+            },
+            {
+                id: 34,
+                category: "Theorems",
+                question: "A Norton equivalent circuit consists of:",
+                options: [
+                    "A current source in parallel with a resistor",
+                    "A voltage source in series with a resistor",
+                    "A voltage source in parallel with a resistor",
+                    "Two current sources"
+                ],
+                correct: "A current source in parallel with a resistor",
+                explanation: ""
+            },
+            {
+                id: 35,
+                category: "Theorems",
+                question: "Which statement is TRUE regarding Thevenin and Norton resistances?",
+                options: [
+                    "RTh ≠ RN",
+                    "RTh = RN",
+                    "RTh = 2RN",
+                    "RTh = RN/2"
+                ],
+                correct: "RTh = RN",
+                explanation: ""
+            },
+            {
+                id: 36,
+                category: "Theorems",
+                question: "When transforming a practical voltage source (Vs in series with R) to a current source, the new circuit will consist of:",
+                options: [
+                    "A current source Is in series with R.",
+                    "A current source Is in parallel with R.",
+                    "A voltage source Vs in parallel with R.",
+                    "A current source Is only (without R)"
+                ],
+                correct: "A current source Is in parallel with R.",
+                explanation: ""
+            },
+            {
+                id: 37,
+                category: "Theorems",
+                question: "Based on the source transformation theorem, which types of sources does Source Transformation apply?",
+                options: [
+                    "Independent sources only.",
+                    "Dependent sources only.",
+                    "Both independent and dependent sources.",
+                    "Only voltage sources."
+                ],
+                correct: "Both independent and dependent sources.",
+                explanation: ""
+            },
+            {
+                id: 38,
+                category: "Theorems",
+                question: "A current source in parallel with a resistor can be transformed into:",
+                options: [
+                    "A voltage source in parallel with a resistor.",
+                    "A current source in series with a resistor.",
+                    "A voltage source in series with a resistor.",
+                    "A voltage source only without a resistor"
+                ],
+                correct: "A voltage source in series with a resistor.",
+                explanation: ""
+            },
+            {
+                id: 39,
+                category: "Theorems",
+                question: "Based on Ohm's Law, if you have a voltage source Vs in series with resistor R, what is the value of the equivalent current source Is?",
+                options: [
+                    "Is = Vs × R",
+                    "Is = R / Vs",
+                    "Is = Vs / R",
+                    "Is = Vs² / R"
+                ],
+                correct: "Is = Vs / R",
+                explanation: ""
+            },
+            {
+                id: 40,
+                category: "Theorems",
+                question: "According to the Maximum Power Transfer Theorem, a DC voltage source will deliver maximum power to a variable load resistor RL when:",
+                options: [
+                    "The load resistance is zero.",
+                    "The load resistance is infinite.",
+                    "The load resistance is equal to the source resistance RTH",
+                    "The load resistance is double the source resistance."
+                ],
+                correct: "The load resistance is equal to the source resistance RTH",
+                explanation: ""
+            },
+            {
+                id: 41,
+                category: "Theorems",
+                question: "Based on the Maximum Power Transfer theorem, which formula represents the maximum amount of power dissipated to the load PL_max?",
+                options: [
+                    "PL_max = VTH² / RL",
+                    "PL_max = VTH² / (2 × RL)",
+                    "PL_max = VTH² / (4 × RL)",
+                    "PL_max = I² × RL"
+                ],
+                correct: "PL_max = VTH² / (4 × RL)",
+                explanation: ""
+            },
+            {
+                id: 42,
+                category: "Theorems",
+                question: "When maximum power is dissipated to the load, which component in the equivalent circuit holds the \"Load?\"",
+                options: [
+                    "VTH",
+                    "RTH",
+                    "RL",
+                    "All of the above"
+                ],
+                correct: "RL",
+                explanation: ""
+            },
+            {
+                id: 43,
+                category: "Theorems",
+                question: "In which of the following practical engineering scenarios is it most appropriate to design a circuit to satisfy the Maximum Power Transfer Theorem (RL = RTH)?",
+                options: [
+                    "Designing the transmission lines for a national electrical power grid to minimize energy loss.",
+                    "Designing an audio amplifier connected to a speaker to ensure the loudest possible sound.",
+                    "Designing a battery charging circuit where the goal is to charge a battery as efficiently as possible.",
+                    "Designing a power supply for a computer where high energy efficiency is the top priority."
+                ],
+                correct: "Designing an audio amplifier connected to a speaker to ensure the loudest possible sound.",
+                explanation: ""
+            }
+        ];
 
-        <div class="options-list" id="optionsContainer">
-            <!-- يتم توليد الأزرار ديناميكياً مع خلط الإجابات -->
-        </div>
+        // =========================================================================
+        // حالة التطبيق (State Management)
+        // =========================================================================
+        let roundQueue = [];           // طابور الأسئلة المتبقية في الجولة الحالية
+        let totalRoundQuestions = 0;   // العدد الإجمالي لأسئلة الجولة
+        let attemptedIds = new Set();  // الأسئلة التي تمت محاولتها لأول مرة
+        let firstTryCorrectIds = new Set(); // الأسئلة التي أُجيبت صح من أول مرة
+        let missedIds = new Set();     // الأسئلة التي أخطأ فيها المستخدم مرة واحدة على الأقل
+        let wrongAttemptsTotal = 0;    // إجمالي عدد الأخطاء في الجولة
+        let masteredCount = 0;         // عدد الأسئلة التي تم إتقانها (أُجيبت صح)
+        let currentQuestion = null;    // السؤال المعروض حالياً
+        let isAnswered = false;        // لمنع النقر المتعدد على نفس السؤال
 
-        <!-- صندوق النتيجة والتصحيح -->
-        <div class="feedback-box" id="feedbackBox">
-            <div class="feedback-title" id="feedbackTitle"></div>
-            <div class="correct-answer-reveal" id="correctAnswerReveal" style="display: none;"></div>
-            <div class="explanation-text" id="explanationText" style="display: none;"></div>
-            <div class="requeue-notice" id="requeueNotice" style="display: none;">
-                ⚠️ سيتم إعادة هذا السؤال لاحقاً في هذه الجولة بترتيب إجابات مختلف للتأكد من حفظك له!
-            </div>
-        </div>
-
-        <div class="next-btn-wrapper" id="nextBtnWrapper">
-            <button class="btn-primary" id="nextQuestionBtn">السؤال التالي ⬅️</button>
-        </div>
-    </main>
-
-    <!-- شاشة ملخص نهاية الجولة -->
-    <section class="summary-screen" id="summaryScreen">
-        <div class="summary-header">
-            <h2>🎉 أحسنت! أنهيت الجولة بنجاح</h2>
-            <p style="color: var(--text-secondary);">لقد أجبت على جميع أسئلة الجولة إجابة صحيحة في النهاية. إليك تقرير أدائك:</p>
-        </div>
-
-        <div class="summary-grid">
-            <div class="summary-stat-card">
-                <div class="summary-stat-value" style="color: var(--accent-blue);" id="sumTotal">43</div>
-                <div class="summary-stat-label">إجمالي أسئلة الجولة</div>
-            </div>
-            <div class="summary-stat-card">
-                <div class="summary-stat-value" style="color: var(--success);" id="sumFirstCorrect">0</div>
-                <div class="summary-stat-label">صح من أول مرة</div>
-            </div>
-            <div class="summary-stat-card">
-                <div class="summary-stat-value" style="color: var(--danger);" id="sumFirstWrong">0</div>
-                <div class="summary-stat-label">أسئلة أخطأت فيها</div>
-            </div>
-            <div class="summary-stat-card">
-                <div class="summary-stat-value" style="color: var(--warning);" id="sumAccuracy">0%</div>
-                <div class="summary-stat-label">دقة المحاولة الأولى</div>
-            </div>
-        </div>
-
-        <div class="missed-list-section" id="missedListSection" style="display: none;">
-            <h3>📝 مراجعة سريعة للأسئلة التي أخطأت فيها خلال الجولة:</h3>
-            <div id="missedItemsContainer"></div>
-        </div>
-
-        <div class="summary-actions">
-            <button class="btn-primary" id="newRoundBtn">🔄 بدء جولة جديدة كاملة (خلط جديد للأسئلة والإجابات)</button>
-            <button class="btn-secondary" id="practiceMissedBtn" style="display: none;">🎯 تدريب على الأسئلة اللي غلطت فيها بس</button>
-        </div>
-    </section>
-
-    <footer>
-        تم التطوير كملف واحد مستقل — يمكنك رفعه مجاناً على GitHub Pages أو Netlify أو تشغيله بدون إنترنت.
-    </footer>
-</div>
-
-<script>
-    // =========================================================================
-    // قاعدة بيانات الأسئلة الـ 43 المستخرجة بالكامل من ملف الـ PDF
-    // =========================================================================
-    const ALL_QUESTIONS = [
-        // --- Diodes (19 Questions) ---
-        {
-            id: 1,
-            category: "Diodes",
-            question: "What is the main function of a diode?",
-            options: [
-                "To amplify electrical signals",
-                "To allow current to flow mainly in one direction",
-                "To store electrical energy",
-                "To increase resistance"
-            ],
-            correct: "To allow current to flow mainly in one direction",
-            explanation: ""
-        },
-        {
-            id: 2,
-            category: "Diodes",
-            question: "A semiconductor diode is formed by joining:",
-            options: [
-                "Two P-type materials",
-                "Two N-type materials",
-                "P-type and N-type materials",
-                "A conductor and an insulator"
-            ],
-            correct: "P-type and N-type materials",
-            explanation: ""
-        },
-        {
-            id: 3,
-            category: "Diodes",
-            question: "The two terminals of a diode are called:",
-            options: [
-                "Gate and source",
-                "Emitter and collector",
-                "Anode and cathode",
-                "Base and emitter"
-            ],
-            correct: "Anode and cathode",
-            explanation: ""
-        },
-        {
-            id: 4,
-            category: "Diodes",
-            question: "Which material is commonly used to manufacture semiconductor diodes?",
-            options: [
-                "Copper",
-                "Silicon",
-                "Aluminum",
-                "Iron"
-            ],
-            correct: "Silicon",
-            explanation: ""
-        },
-        {
-            id: 5,
-            category: "Diodes",
-            question: "The depletion region in a PN junction contains:",
-            options: [
-                "Only free electrons",
-                "Only free holes",
-                "Immobile ionized charges",
-                "No electric charges of any kind"
-            ],
-            correct: "Immobile ionized charges",
-            explanation: ""
-        },
-        {
-            id: 6,
-            category: "Diodes",
-            question: "A diode allows significant current to flow under normal operating conditions when it is:",
-            options: [
-                "Reverse-biased only",
-                "Forward-biased",
-                "Disconnected from the circuit",
-                "Always reverse-biased"
-            ],
-            correct: "Forward-biased",
-            explanation: ""
-        },
-        {
-            id: 7,
-            category: "Diodes",
-            question: "A diode is forward-biased when:",
-            options: [
-                "The anode is connected to the negative terminal",
-                "The cathode is connected to the positive terminal",
-                "The anode is connected to positive and the cathode to negative",
-                "Both terminals are connected to the positive terminal"
-            ],
-            correct: "The anode is connected to positive and the cathode to negative",
-            explanation: ""
-        },
-        {
-            id: 8,
-            category: "Diodes",
-            question: "The typical forward voltage drop of a silicon diode is approximately:",
-            options: [
-                "0.1 V",
-                "0.3 V",
-                "0.7 V",
-                "5 V"
-            ],
-            correct: "0.7 V",
-            explanation: ""
-        },
-        {
-            id: 9,
-            category: "Diodes",
-            question: "The typical forward voltage drop of a germanium diode is approximately:",
-            options: [
-                "0.3 V",
-                "0.7 V",
-                "1.5 V",
-                "2 V"
-            ],
-            correct: "0.3 V",
-            explanation: ""
-        },
-        {
-            id: 10,
-            category: "Diodes",
-            question: "When a PN junction diode is reverse-biased, the depletion region generally:",
-            options: [
-                "Becomes narrower",
-                "Becomes wider",
-                "Disappears",
-                "Remains zero in width"
-            ],
-            correct: "Becomes wider",
-            explanation: ""
-        },
-        {
-            id: 11,
-            category: "Diodes",
-            question: "Under normal reverse-bias conditions, the current through a diode is:",
-            options: [
-                "Very large",
-                "Equal to the forward current",
-                "Very small",
-                "Always zero under all conditions"
-            ],
-            correct: "Very small",
-            explanation: ""
-        },
-        {
-            id: 12,
-            category: "Diodes",
-            question: "Which circuit uses diodes to convert AC into DC?",
-            options: [
-                "Amplifier",
-                "Rectifier",
-                "Oscillator",
-                "Transformer"
-            ],
-            correct: "Rectifier",
-            explanation: ""
-        },
-        {
-            id: 13,
-            category: "Diodes",
-            question: "A half-wave rectifier typically uses:",
-            options: [
-                "One diode",
-                "Two diodes",
-                "Four diodes",
-                "Six diodes"
-            ],
-            correct: "One diode",
-            explanation: ""
-        },
-        {
-            id: 14,
-            category: "Diodes",
-            question: "A bridge rectifier typically uses:",
-            options: [
-                "One diode",
-                "Two diodes",
-                "Four diodes",
-                "Eight diodes"
-            ],
-            correct: "Four diodes",
-            explanation: ""
-        },
-        {
-            id: 15,
-            category: "Diodes",
-            question: "An ideal diode in forward bias behaves like:",
-            options: [
-                "An open circuit",
-                "A short circuit",
-                "An infinite resistance",
-                "A 10 V voltage source"
-            ],
-            correct: "A short circuit",
-            explanation: ""
-        },
-        {
-            id: 16,
-            category: "Diodes",
-            question: "An ideal diode in reverse bias behaves like:",
-            options: [
-                "A short circuit",
-                "A closed switch",
-                "An open circuit",
-                "A zero-ohm resistor"
-            ],
-            correct: "An open circuit",
-            explanation: ""
-        },
-        {
-            id: 17,
-            category: "Diodes",
-            question: "A silicon diode is connected in series with a 1 kΩ resistor and a 5 V DC source. Assuming a forward voltage drop of 0.7 V, the current is approximately:",
-            options: [
-                "0.7 mA",
-                "4.3 mA",
-                "5 mA",
-                "7 mA"
-            ],
-            correct: "4.3 mA",
-            explanation: "I = (5 V - 0.7 V) / 1 kΩ = 4.3 V / 1000 Ω = 4.3 mA."
-        },
-        {
-            id: 18,
-            category: "Diodes",
-            question: "Which diode is commonly used for voltage regulation?",
-            options: [
-                "Zener diode",
-                "Photodiode",
-                "Ordinary resistor",
-                "Capacitor"
-            ],
-            correct: "Zener diode",
-            explanation: ""
-        },
-        {
-            id: 19,
-            category: "Diodes",
-            question: "An LED normally emits light when it is:",
-            options: [
-                "Reverse-biased",
-                "Forward-biased",
-                "Disconnected",
-                "Connected without current"
-            ],
-            correct: "Forward-biased",
-            explanation: ""
-        },
-
-        // --- BJT / FET / MOSFET (10 Questions) ---
-        {
-            id: 20,
-            category: "Transistors",
-            question: "What are the three terminals of a BJT?",
-            options: [
-                "Gate, Source, Drain",
-                "Emitter, Base, Collector",
-                "Anode, Cathode, Gate",
-                "Input, Output, Ground"
-            ],
-            correct: "Emitter, Base, Collector",
-            explanation: "A BJT has three terminals: emitter, base, and collector."
-        },
-        {
-            id: 21,
-            category: "Transistors",
-            question: "What are the two main types of BJT?",
-            options: [
-                "NPN and PNP",
-                "NMOS and PMOS",
-                "JFET and MOSFET",
-                "PN and NP diodes"
-            ],
-            correct: "NPN and PNP",
-            explanation: "The two main BJT types are NPN and PNP."
-        },
-        {
-            id: 22,
-            category: "Transistors",
-            question: "In the active region, the base-emitter junction is usually:",
-            options: [
-                "Reverse-biased",
-                "Forward-biased",
-                "Unbiased",
-                "Open-circuited"
-            ],
-            correct: "Forward-biased",
-            explanation: "For normal active operation, the base-emitter junction is forward-biased."
-        },
-        {
-            id: 23,
-            category: "Transistors",
-            question: "Which operating regions are used when a BJT acts as a switch?",
-            options: [
-                "Active and breakdown",
-                "Cutoff and saturation",
-                "Active only",
-                "Breakdown only"
-            ],
-            correct: "Cutoff and saturation",
-            explanation: "Cutoff is the OFF state; saturation is the ON state."
-        },
-        {
-            id: 24,
-            category: "Transistors",
-            question: "For a silicon BJT, the typical base-emitter voltage is approximately:",
-            options: [
-                "0.07 V",
-                "0.7 V",
-                "2.0 V",
-                "5.0 V"
-            ],
-            correct: "0.7 V",
-            explanation: "A typical silicon base-emitter voltage is about 0.7 V, depending on current and temperature."
-        },
-        {
-            id: 25,
-            category: "Transistors",
-            question: "What does FET stand for?",
-            options: [
-                "Field Effect Transistor",
-                "Forward Emission Transistor",
-                "Frequency Enhancement Technology",
-                "Field Energy Transformer"
-            ],
-            correct: "Field Effect Transistor",
-            explanation: "FET stands for Field Effect Transistor."
-        },
-        {
-            id: 26,
-            category: "Transistors",
-            question: "What are the three main terminals of a FET?",
-            options: [
-                "Emitter, Base, Collector",
-                "Gate, Drain, Source",
-                "Anode, Cathode, Gate",
-                "Base, Drain, Emitter"
-            ],
-            correct: "Gate, Drain, Source",
-            explanation: "The three main FET terminals are gate, drain, and source."
-        },
-        {
-            id: 27,
-            category: "Transistors",
-            question: "Which carriers are the majority carriers in an n-channel FET?",
-            options: [
-                "Holes",
-                "Electrons",
-                "Protons",
-                "Neutrons"
-            ],
-            correct: "Electrons",
-            explanation: "Electrons are the majority carriers in an n-channel device."
-        },
-        {
-            id: 28,
-            category: "Transistors",
-            question: "A JFET gate-channel junction is normally operated in:",
-            options: [
-                "Forward bias",
-                "Reverse bias",
-                "Breakdown continuously",
-                "Short circuit"
-            ],
-            correct: "Reverse bias",
-            explanation: "The JFET gate-channel PN junction is normally reverse-biased."
-        },
-        {
-            id: 29,
-            category: "Transistors",
-            question: "What does MOSFET stand for?",
-            options: [
-                "Metal Oxide Semiconductor Field Effect Transistor",
-                "Maximum Output Signal Frequency Transistor",
-                "Metal Output Source Field Electronic Transistor",
-                "Multi-Operating Semiconductor Frequency Transistor"
-            ],
-            correct: "Metal Oxide Semiconductor Field Effect Transistor",
-            explanation: "MOSFET stands for Metal Oxide Semiconductor Field Effect Transistor."
-        },
-
-        // --- Circuit Theorems: Thevenin, Norton, Source Transformation, Max Power Transfer (14 Questions) ---
-        {
-            id: 30,
-            category: "Theorems",
-            question: "Norton's equivalent circuit consists of:",
-            options: [
-                "A voltage source in series with a resistor",
-                "A current source in parallel with a resistor",
-                "A current source in series with a resistor",
-                "A voltage source in parallel with a resistor"
-            ],
-            correct: "A current source in parallel with a resistor",
-            explanation: ""
-        },
-        {
-            id: 31,
-            category: "Theorems",
-            question: "To find the Thevenin/Norton resistance, independent voltage sources are:",
-            options: [
-                "Left open",
-                "Replaced by their internal resistance only",
-                "Short-circuited",
-                "Doubled"
-            ],
-            correct: "Short-circuited",
-            explanation: ""
-        },
-        {
-            id: 32,
-            category: "Theorems",
-            question: "To find the Thevenin/Norton resistance, independent current sources are:",
-            options: [
-                "Short-circuited",
-                "Open circuit (removed)",
-                "Kept as they are",
-                "Replaced by a voltage source"
-            ],
-            correct: "Open circuit (removed)",
-            explanation: ""
-        },
-        {
-            id: 33,
-            category: "Theorems",
-            question: "A Thevenin equivalent circuit consists of:",
-            options: [
-                "A current source in parallel with a resistor",
-                "A voltage source in series with a resistor",
-                "A voltage source in parallel with a resistor",
-                "Two current sources"
-            ],
-            correct: "A voltage source in series with a resistor",
-            explanation: ""
-        },
-        {
-            id: 34,
-            category: "Theorems",
-            question: "A Norton equivalent circuit consists of:",
-            options: [
-                "A current source in parallel with a resistor",
-                "A voltage source in series with a resistor",
-                "A voltage source in parallel with a resistor",
-                "Two current sources"
-            ],
-            correct: "A current source in parallel with a resistor",
-            explanation: ""
-        },
-        {
-            id: 35,
-            category: "Theorems",
-            question: "Which statement is TRUE regarding Thevenin and Norton resistances?",
-            options: [
-                "RTh ≠ RN",
-                "RTh = RN",
-                "RTh = 2RN",
-                "RTh = RN/2"
-            ],
-            correct: "RTh = RN",
-            explanation: ""
-        },
-        {
-            id: 36,
-            category: "Theorems",
-            question: "When transforming a practical voltage source (Vs in series with R) to a current source, the new circuit will consist of:",
-            options: [
-                "A current source Is in series with R.",
-                "A current source Is in parallel with R.",
-                "A voltage source Vs in parallel with R.",
-                "A current source Is only (without R)"
-            ],
-            correct: "A current source Is in parallel with R.",
-            explanation: ""
-        },
-        {
-            id: 37,
-            category: "Theorems",
-            question: "Based on the source transformation theorem, which types of sources does Source Transformation apply?",
-            options: [
-                "Independent sources only.",
-                "Dependent sources only.",
-                "Both independent and dependent sources.",
-                "Only voltage sources."
-            ],
-            correct: "Both independent and dependent sources.",
-            explanation: ""
-        },
-        {
-            id: 38,
-            category: "Theorems",
-            question: "A current source in parallel with a resistor can be transformed into:",
-            options: [
-                "A voltage source in parallel with a resistor.",
-                "A current source in series with a resistor.",
-                "A voltage source in series with a resistor.",
-                "A voltage source only without a resistor"
-            ],
-            correct: "A voltage source in series with a resistor.",
-            explanation: ""
-        },
-        {
-            id: 39,
-            category: "Theorems",
-            question: "Based on Ohm's Law, if you have a voltage source Vs in series with resistor R, what is the value of the equivalent current source Is?",
-            options: [
-                "Is = Vs × R",
-                "Is = R / Vs",
-                "Is = Vs / R",
-                "Is = Vs² / R"
-            ],
-            correct: "Is = Vs / R",
-            explanation: ""
-        },
-        {
-            id: 40,
-            category: "Theorems",
-            question: "According to the Maximum Power Transfer Theorem, a DC voltage source will deliver maximum power to a variable load resistor RL when:",
-            options: [
-                "The load resistance is zero.",
-                "The load resistance is infinite.",
-                "The load resistance is equal to the source resistance RTH",
-                "The load resistance is double the source resistance."
-            ],
-            correct: "The load resistance is equal to the source resistance RTH",
-            explanation: ""
-        },
-        {
-            id: 41,
-            category: "Theorems",
-            question: "Based on the Maximum Power Transfer theorem, which formula represents the maximum amount of power dissipated to the load PL_max?",
-            options: [
-                "PL_max = VTH² / RL",
-                "PL_max = VTH² / (2 × RL)",
-                "PL_max = VTH² / (4 × RL)",
-                "PL_max = I² × RL"
-            ],
-            correct: "PL_max = VTH² / (4 × RL)",
-            explanation: ""
-        },
-        {
-            id: 42,
-            category: "Theorems",
-            question: "When maximum power is dissipated to the load, which component in the equivalent circuit holds the \"Load?\"",
-            options: [
-                "VTH",
-                "RTH",
-                "RL",
-                "All of the above"
-            ],
-            correct: "RL",
-            explanation: ""
-        },
-        {
-            id: 43,
-            category: "Theorems",
-            question: "In which of the following practical engineering scenarios is it most appropriate to design a circuit to satisfy the Maximum Power Transfer Theorem (RL = RTH)?",
-            options: [
-                "Designing the transmission lines for a national electrical power grid to minimize energy loss.",
-                "Designing an audio amplifier connected to a speaker to ensure the loudest possible sound.",
-                "Designing a battery charging circuit where the goal is to charge a battery as efficiently as possible.",
-                "Designing a power supply for a computer where high energy efficiency is the top priority."
-            ],
-            correct: "Designing an audio amplifier connected to a speaker to ensure the loudest possible sound.",
-            explanation: ""
+        // =========================================================================
+        // خوارزمية خلط فيشر-ياتس (Fisher-Yates Shuffle)
+        // =========================================================================
+        function shuffleArray(array) {
+            const copy = [...array];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
         }
-    ];
 
-    // =========================================================================
-    // حالة التطبيق (State Management)
-    // =========================================================================
-    let roundQueue = [];           // طابور الأسئلة المتبقية في الجولة الحالية
-    let totalRoundQuestions = 0;   // العدد الإجمالي لأسئلة الجولة
-    let attemptedIds = new Set();  // الأسئلة التي تمت محاولتها لأول مرة
-    let firstTryCorrectIds = new Set(); // الأسئلة التي أُجيبت صح من أول مرة
-    let missedIds = new Set();     // الأسئلة التي أخطأ فيها المستخدم مرة واحدة على الأقل
-    let wrongAttemptsTotal = 0;    // إجمالي عدد الأخطاء في الجولة
-    let masteredCount = 0;         // عدد الأسئلة التي تم إتقانها (أُجيبت صح)
-    let currentQuestion = null;    // السؤال المعروض حالياً
-    let isAnswered = false;        // لمنع النقر المتعدد على نفس السؤال
+        // =========================================================================
+        // بدء جولة جديدة
+        // =========================================================================
+        function startRound(customQuestionsList = null) {
+            let baseList = [];
 
-    // =========================================================================
-    // خوارزمية خلط فيشر-ياتس (Fisher-Yates Shuffle) لخلط الأسئلة والاختيارات بعشوائية حقيقية
-    // =========================================================================
-    function shuffleArray(array) {
-        const copy = [...array];
-        for (let i = copy.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [copy[i], copy[j]] = [copy[j], copy[i]];
-        }
-        return copy;
-    }
-
-    // =========================================================================
-    // بدء جولة جديدة
-    // =========================================================================
-    function startRound(customQuestionsList = null) {
-        let baseList = [];
-
-        if (customQuestionsList && customQuestionsList.length > 0) {
-            baseList = customQuestionsList;
-        } else {
-            const selectedTopic = document.getElementById("topicFilter").value;
-            if (selectedTopic === "ALL") {
-                baseList = ALL_QUESTIONS;
+            if (customQuestionsList && customQuestionsList.length > 0) {
+                baseList = customQuestionsList;
             } else {
-                baseList = ALL_QUESTIONS.filter(q => q.category === selectedTopic);
+                const selectedTopic = document.getElementById("topicFilter").value;
+                if (selectedTopic === "ALL") {
+                    baseList = ALL_QUESTIONS;
+                } else {
+                    baseList = ALL_QUESTIONS.filter(q => q.category === selectedTopic);
+                }
             }
+
+            roundQueue = shuffleArray(baseList).map(q => ({
+                ...q,
+                isRetry: false
+            }));
+
+            totalRoundQuestions = roundQueue.length;
+            attemptedIds.clear();
+            firstTryCorrectIds.clear();
+            missedIds.clear();
+            wrongAttemptsTotal = 0;
+            masteredCount = 0;
+            isAnswered = false;
+
+            document.getElementById("summaryScreen").classList.remove("active");
+            document.getElementById("quizCard").style.display = "block";
+            document.getElementById("statsPanel").style.display = "block";
+
+            updateStatsUI();
+            loadNextQuestion();
         }
 
-        // خلط ترتيب الأسئلة بالكامل في بداية الجولة
-        roundQueue = shuffleArray(baseList).map(q => ({
-            ...q,
-            isRetry: false // علامة توضح إذا كان السؤال قد أُعيد بسبب خطأ سابق
-        }));
-
-        totalRoundQuestions = roundQueue.length;
-        attemptedIds.clear();
-        firstTryCorrectIds.clear();
-        missedIds.clear();
-        wrongAttemptsTotal = 0;
-        masteredCount = 0;
-        isAnswered = false;
-
-        // إظهار واجهة الاختبار وإخفاء شاشة الملخص
-        document.getElementById("summaryScreen").classList.remove("active");
-        document.getElementById("quizCard").style.display = "block";
-        document.getElementById("statsPanel").style.display = "block";
-
-        updateStatsUI();
-        loadNextQuestion();
-    }
-
-    // =========================================================================
-    // تحميل السؤال التالي وخلط اختياراته الأربعة من جديد
-    // =========================================================================
-    function loadNextQuestion() {
-        if (roundQueue.length === 0) {
-            showRoundSummary();
-            return;
-        }
-
-        isAnswered = false;
-        currentQuestion = roundQueue.shift(); // سحب أول سؤال من الطابور
-
-        // تحديث الشارات العلوية
-        document.getElementById("questionCategory").textContent = currentQuestion.category;
-        const retryBadge = document.getElementById("retryBadge");
-        retryBadge.style.display = currentQuestion.isRetry ? "inline-block" : "none";
-
-        // عرض نص السؤال
-        document.getElementById("questionText").textContent = currentQuestion.question;
-
-        // إخفاء التغذية الراجعة وزر التالي
-        const feedbackBox = document.getElementById("feedbackBox");
-        feedbackBox.className = "feedback-box";
-        feedbackBox.style.display = "none";
-        document.getElementById("correctAnswerReveal").style.display = "none";
-        document.getElementById("explanationText").style.display = "none";
-        document.getElementById("requeueNotice").style.display = "none";
-        document.getElementById("nextBtnWrapper").classList.remove("visible");
-
-        // خلط الاختيارات الأربعة بعشوائية تامة في كل مرة يُعرض فيها السؤال
-        const shuffledOptions = shuffleArray(currentQuestion.options);
-        const letters = ["A", "B", "C", "D"];
-        const optionsContainer = document.getElementById("optionsContainer");
-        optionsContainer.innerHTML = "";
-
-        shuffledOptions.forEach((optionText, index) => {
-            const btn = document.createElement("button");
-            btn.className = "option-btn";
-            btn.dataset.value = optionText;
-
-            const letterSpan = document.createElement("span");
-            letterSpan.className = "option-letter";
-            letterSpan.textContent = letters[index];
-
-            const textSpan = document.createElement("span");
-            textSpan.className = "option-text";
-            textSpan.textContent = optionText;
-
-            btn.appendChild(letterSpan);
-            btn.appendChild(textSpan);
-
-            btn.addEventListener("click", () => handleAnswerSelection(btn, optionText));
-            optionsContainer.appendChild(btn);
-        });
-
-        updateStatsUI();
-    }
-
-    // =========================================================================
-    // معالجة إجابة الطالب
-    // =========================================================================
-    function handleAnswerSelection(selectedBtn, selectedText) {
-        if (isAnswered) return;
-        isAnswered = true;
-
-        const isFirstAttempt = !attemptedIds.has(currentQuestion.id);
-        if (isFirstAttempt) {
-            attemptedIds.add(currentQuestion.id);
-        }
-
-        const isCorrect = (selectedText === currentQuestion.correct);
-        const allButtons = document.querySelectorAll(".option-btn");
-
-        // تعطيل جميع الأزرار وتمييز الإجابة الصحيحة
-        allButtons.forEach(btn => {
-            btn.disabled = true;
-            if (btn.dataset.value === currentQuestion.correct) {
-                btn.classList.add("correct");
-            }
-        });
-
-        const feedbackBox = document.getElementById("feedbackBox");
-        const feedbackTitle = document.getElementById("feedbackTitle");
-        const correctAnswerReveal = document.getElementById("correctAnswerReveal");
-        const explanationText = document.getElementById("explanationText");
-        const requeueNotice = document.getElementById("requeueNotice");
-
-        if (isCorrect) {
-            // الإجابة صحيحة
-            masteredCount++;
-            if (isFirstAttempt) {
-                firstTryCorrectIds.add(currentQuestion.id);
-            }
-
-            feedbackBox.className = "feedback-box correct";
-            feedbackBox.style.display = "block";
-            feedbackTitle.textContent = isFirstAttempt
-                ? "🎉 إجابة صحيحة من أول مرة!"
-                : "✅ ممتاز! إجابة صحيحة الآن.";
-
-            if (currentQuestion.explanation) {
-                explanationText.textContent = "💡 Explanation: " + currentQuestion.explanation;
-                explanationText.style.display = "block";
-            }
-        } else {
-            // الإجابة خاطئة
-            selectedBtn.classList.add("wrong");
-            wrongAttemptsTotal++;
-            missedIds.add(currentQuestion.id);
-
-            feedbackBox.className = "feedback-box wrong";
-            feedbackBox.style.display = "block";
-            feedbackTitle.textContent = "❌ إجابة خاطئة!";
-
-            correctAnswerReveal.innerHTML = `<strong>✔ Correct Answer:</strong> ${currentQuestion.correct}`;
-            correctAnswerReveal.style.display = "block";
-
-            if (currentQuestion.explanation) {
-                explanationText.textContent = "💡 Explanation: " + currentQuestion.explanation;
-                explanationText.style.display = "block";
-            }
-
-            requeueNotice.style.display = "block";
-
-            // إعادة إدراج السؤال في مكان عشوائي داخل ما تبقى من نفس الجولة
-            const requeuedItem = {
-                ...currentQuestion,
-                isRetry: true
-            };
-
+        // =========================================================================
+        // تحميل السؤال التالي وخلط اختياراته الأربعة من جديد
+        // =========================================================================
+        function loadNextQuestion() {
             if (roundQueue.length === 0) {
-                roundQueue.push(requeuedItem);
-            } else {
-                // اختيار موقع عشوائي بحيث لا يظهر فوراً في نفس اللحظة إذا كان هناك أسئلة أخرى
-                const minIndex = Math.min(1, roundQueue.length);
-                const randomInsertIndex = Math.floor(Math.random() * (roundQueue.length - minIndex + 1)) + minIndex;
-                roundQueue.splice(randomInsertIndex, 0, requeuedItem);
+                showRoundSummary();
+                return;
             }
+
+            isAnswered = false;
+            currentQuestion = roundQueue.shift();
+
+            document.getElementById("questionCategory").textContent = currentQuestion.category;
+            const retryBadge = document.getElementById("retryBadge");
+            retryBadge.style.display = currentQuestion.isRetry ? "inline-block" : "none";
+
+            document.getElementById("questionText").textContent = currentQuestion.question;
+
+            const feedbackBox = document.getElementById("feedbackBox");
+            feedbackBox.className = "feedback-box";
+            feedbackBox.style.display = "none";
+            document.getElementById("correctAnswerReveal").style.display = "none";
+            document.getElementById("salawatPrompt").style.display = "none";
+            document.getElementById("explanationText").style.display = "none";
+            document.getElementById("requeueNotice").style.display = "none";
+            document.getElementById("nextBtnWrapper").classList.remove("visible");
+
+            const shuffledOptions = shuffleArray(currentQuestion.options);
+            const letters = ["A", "B", "C", "D"];
+            const optionsContainer = document.getElementById("optionsContainer");
+            optionsContainer.innerHTML = "";
+
+            shuffledOptions.forEach((optionText, index) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.dataset.value = optionText;
+
+                const letterSpan = document.createElement("span");
+                letterSpan.className = "option-letter";
+                letterSpan.textContent = letters[index];
+
+                const textSpan = document.createElement("span");
+                textSpan.className = "option-text";
+                textSpan.textContent = optionText;
+
+                btn.appendChild(letterSpan);
+                btn.appendChild(textSpan);
+
+                btn.addEventListener("click", () => handleAnswerSelection(btn, optionText));
+                optionsContainer.appendChild(btn);
+            });
+
+            updateStatsUI();
         }
 
-        updateStatsUI();
+        // =========================================================================
+        // معالجة إجابة الطالب
+        // =========================================================================
+        function handleAnswerSelection(selectedBtn, selectedText) {
+            if (isAnswered) return;
+            isAnswered = true;
 
-        // إظهار زر الانتقال للسؤال التالي
-        const nextBtn = document.getElementById("nextQuestionBtn");
-        nextBtn.textContent = roundQueue.length === 0 ? "عرض نتيجة الجولة 🏆" : "السؤال التالي ⬅️";
-        document.getElementById("nextBtnWrapper").classList.add("visible");
-    }
+            const isFirstAttempt = !attemptedIds.has(currentQuestion.id);
+            if (isFirstAttempt) {
+                attemptedIds.add(currentQuestion.id);
+            }
 
-    // =========================================================================
-    // تحديث شريط التقدم والعدادات المباشرة
-    // =========================================================================
-    function updateStatsUI() {
-        const remainingInQueue = roundQueue.length + (currentQuestion && !isAnswered ? 1 : 0);
-        document.getElementById("remainingCount").textContent = remainingInQueue;
-        document.getElementById("firstTryCorrectCount").textContent = firstTryCorrectIds.size;
-        document.getElementById("wrongAttemptsCount").textContent = wrongAttemptsTotal;
-        document.getElementById("masteredCount").textContent = `${masteredCount} / ${totalRoundQuestions}`;
+            const isCorrect = (selectedText === currentQuestion.correct);
+            const allButtons = document.querySelectorAll(".option-btn");
 
-        const progressPercent = totalRoundQuestions > 0
-            ? Math.round((masteredCount / totalRoundQuestions) * 100)
-            : 0;
-        document.getElementById("progressBar").style.width = `${progressPercent}%`;
-    }
+            allButtons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.dataset.value === currentQuestion.correct) {
+                    btn.classList.add("correct");
+                }
+            });
 
-    // =========================================================================
-    // عرض ملخص نهاية الجولة
-    // =========================================================================
-    function showRoundSummary() {
-        document.getElementById("quizCard").style.display = "none";
-        document.getElementById("statsPanel").style.display = "none";
+            const feedbackBox = document.getElementById("feedbackBox");
+            const feedbackTitle = document.getElementById("feedbackTitle");
+            const correctAnswerReveal = document.getElementById("correctAnswerReveal");
+            const salawatPrompt = document.getElementById("salawatPrompt");
+            const explanationText = document.getElementById("explanationText");
+            const requeueNotice = document.getElementById("requeueNotice");
 
-        const summaryScreen = document.getElementById("summaryScreen");
-        summaryScreen.classList.add("active");
+            // إظهار التذكير بالصلاة على النبي ﷺ في حالتي الإجابة الصحيحة والخاطئة
+            salawatPrompt.style.display = "block";
 
-        const firstCorrectCount = firstTryCorrectIds.size;
-        const firstWrongCount = missedIds.size;
-        const accuracy = totalRoundQuestions > 0
-            ? Math.round((firstCorrectCount / totalRoundQuestions) * 100)
-            : 0;
+            if (isCorrect) {
+                masteredCount++;
+                if (isFirstAttempt) {
+                    firstTryCorrectIds.add(currentQuestion.id);
+                }
 
-        document.getElementById("sumTotal").textContent = totalRoundQuestions;
-        document.getElementById("sumFirstCorrect").textContent = firstCorrectCount;
-        document.getElementById("sumFirstWrong").textContent = firstWrongCount;
-        document.getElementById("sumAccuracy").textContent = `${accuracy}%`;
+                feedbackBox.className = "feedback-box correct";
+                feedbackBox.style.display = "block";
+                feedbackTitle.textContent = isFirstAttempt
+                    ? "🎉 إجابة صحيحة من أول مرة!"
+                    : "✅ ممتاز! إجابة صحيحة الآن.";
 
-        // عرض قائمة الأسئلة التي أخطأ فيها الطالب لمراجعتها
-        const missedSection = document.getElementById("missedListSection");
-        const missedContainer = document.getElementById("missedItemsContainer");
-        const practiceMissedBtn = document.getElementById("practiceMissedBtn");
+                if (currentQuestion.explanation) {
+                    explanationText.textContent = "💡 Explanation: " + currentQuestion.explanation;
+                    explanationText.style.display = "block";
+                }
+            } else {
+                selectedBtn.classList.add("wrong");
+                wrongAttemptsTotal++;
+                missedIds.add(currentQuestion.id);
 
-        missedContainer.innerHTML = "";
+                feedbackBox.className = "feedback-box wrong";
+                feedbackBox.style.display = "block";
+                feedbackTitle.textContent = "❌ إجابة خاطئة!";
 
-        if (missedIds.size > 0) {
-            missedSection.style.display = "block";
-            practiceMissedBtn.style.display = "block";
+                correctAnswerReveal.innerHTML = `<strong>✔ Correct Answer:</strong> ${currentQuestion.correct}`;
+                correctAnswerReveal.style.display = "block";
 
-            missedIds.forEach(id => {
-                const qObj = ALL_QUESTIONS.find(item => item.id === id);
-                if (qObj) {
-                    const itemDiv = document.createElement("div");
-                    itemDiv.className = "missed-item";
-                    itemDiv.innerHTML = `
+                if (currentQuestion.explanation) {
+                    explanationText.textContent = "💡 Explanation: " + currentQuestion.explanation;
+                    explanationText.style.display = "block";
+                }
+
+                requeueNotice.style.display = "block";
+
+                const requeuedItem = {
+                    ...currentQuestion,
+                    isRetry: true
+                };
+
+                if (roundQueue.length === 0) {
+                    roundQueue.push(requeuedItem);
+                } else {
+                    const minIndex = Math.min(1, roundQueue.length);
+                    const randomInsertIndex = Math.floor(Math.random() * (roundQueue.length - minIndex + 1)) + minIndex;
+                    roundQueue.splice(randomInsertIndex, 0, requeuedItem);
+                }
+            }
+
+            updateStatsUI();
+
+            const nextBtn = document.getElementById("nextQuestionBtn");
+            nextBtn.textContent = roundQueue.length === 0 ? "عرض نتيجة الجولة 🏆" : "السؤال التالي ⬅️";
+            document.getElementById("nextBtnWrapper").classList.add("visible");
+        }
+
+        // =========================================================================
+        // تحديث شريط التقدم والعدادات المباشرة
+        // =========================================================================
+        function updateStatsUI() {
+            const remainingInQueue = roundQueue.length + (currentQuestion && !isAnswered ? 1 : 0);
+            document.getElementById("remainingCount").textContent = remainingInQueue;
+            document.getElementById("firstTryCorrectCount").textContent = firstTryCorrectIds.size;
+            document.getElementById("wrongAttemptsCount").textContent = wrongAttemptsTotal;
+            document.getElementById("masteredCount").textContent = `${masteredCount} / ${totalRoundQuestions}`;
+
+            const progressPercent = totalRoundQuestions > 0
+                ? Math.round((masteredCount / totalRoundQuestions) * 100)
+                : 0;
+            document.getElementById("progressBar").style.width = `${progressPercent}%`;
+        }
+
+        // =========================================================================
+        // عرض ملخص نهاية الجولة
+        // =========================================================================
+        function showRoundSummary() {
+            document.getElementById("quizCard").style.display = "none";
+            document.getElementById("statsPanel").style.display = "none";
+
+            const summaryScreen = document.getElementById("summaryScreen");
+            summaryScreen.classList.add("active");
+
+            const firstCorrectCount = firstTryCorrectIds.size;
+            const firstWrongCount = missedIds.size;
+            const salawatCount = masteredCount + wrongAttemptsTotal;
+            const hasanatCount = salawatCount * 10;
+            const accuracy = totalRoundQuestions > 0
+                ? Math.round((firstCorrectCount / totalRoundQuestions) * 100)
+                : 0;
+
+            document.getElementById("sumTotal").textContent = totalRoundQuestions;
+            document.getElementById("sumFirstCorrect").textContent = firstCorrectCount;
+            document.getElementById("sumFirstWrong").textContent = firstWrongCount;
+            document.getElementById("sumSalawatHasanat").textContent = `صلّيت على النبي ${salawatCount} مرة × 10 = ${hasanatCount} حسنة`;
+            document.getElementById("sumAccuracy").textContent = `${accuracy}%`;
+
+            const missedSection = document.getElementById("missedListSection");
+            const missedContainer = document.getElementById("missedItemsContainer");
+            const practiceMissedBtn = document.getElementById("practiceMissedBtn");
+
+            missedContainer.innerHTML = "";
+
+            if (missedIds.size > 0) {
+                missedSection.style.display = "block";
+                practiceMissedBtn.style.display = "block";
+
+                missedIds.forEach(id => {
+                    const qObj = ALL_QUESTIONS.find(item => item.id === id);
+                    if (qObj) {
+                        const itemDiv = document.createElement("div");
+                        itemDiv.className = "missed-item";
+                        itemDiv.innerHTML = `
                         <div class="missed-item-q">Q: ${qObj.question}</div>
                         <div class="missed-item-a">✔ ${qObj.correct}</div>
                     `;
-                    missedContainer.appendChild(itemDiv);
-                }
-            });
-        } else {
-            missedSection.style.display = "none";
-            practiceMissedBtn.style.display = "none";
+                        missedContainer.appendChild(itemDiv);
+                    }
+                });
+            } else {
+                missedSection.style.display = "none";
+                practiceMissedBtn.style.display = "none";
+            }
         }
-    }
 
-    // =========================================================================
-    // ربط الأحداث بالأزرار
-    // =========================================================================
-    document.getElementById("nextQuestionBtn").addEventListener("click", loadNextQuestion);
+        // =========================================================================
+        // ربط الأحداث بالأزرار
+        // =========================================================================
+        document.getElementById("nextQuestionBtn").addEventListener("click", loadNextQuestion);
 
-    document.getElementById("topicFilter").addEventListener("change", () => {
-        startRound();
-    });
+        document.getElementById("topicFilter").addEventListener("change", () => {
+            startRound();
+        });
 
-    document.getElementById("restartBtn").addEventListener("click", () => {
-        startRound();
-    });
+        document.getElementById("restartBtn").addEventListener("click", () => {
+            startRound();
+        });
 
-    document.getElementById("newRoundBtn").addEventListener("click", () => {
-        startRound();
-    });
+        document.getElementById("newRoundBtn").addEventListener("click", () => {
+            startRound();
+        });
 
-    document.getElementById("practiceMissedBtn").addEventListener("click", () => {
-        const missedQuestionsList = ALL_QUESTIONS.filter(q => missedIds.has(q.id));
-        if (missedQuestionsList.length > 0) {
-            startRound(missedQuestionsList);
-        }
-    });
+        document.getElementById("practiceMissedBtn").addEventListener("click", () => {
+            const missedQuestionsList = ALL_QUESTIONS.filter(q => missedIds.has(q.id));
+            if (missedQuestionsList.length > 0) {
+                startRound(missedQuestionsList);
+            }
+        });
 
-    // زر تحميل الموقع كملف HTML مستقل للرفع المجاني على GitHub Pages أو المشاركة
-    document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
-        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-        const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "electronics-quiz.html";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-    });
+        document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
+            const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "electronics-quiz.html";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
 
-    // تشغيل الجولة الأولى تلقائياً عند فتح الصفحة
-    window.addEventListener("DOMContentLoaded", () => {
-        startRound();
-    });
-</script>
+        window.addEventListener("DOMContentLoaded", () => {
+            startRound();
+        });
+    </script>
 
 </body>
+
 </html>
